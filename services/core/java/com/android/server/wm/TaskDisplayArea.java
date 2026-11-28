@@ -831,6 +831,13 @@ final class TaskDisplayArea extends DisplayArea<WindowContainer> {
                     // Before using a root task to manage the bubble tasks, the launching bubble
                     // task should be re-parented to TDA.
                     || (sourceTask != null && sourceTask.mLaunchNextToBubble);
+            // Keep tasks that live on a freeform display in place: reparenting them to the
+            // launching display area would restart the app and tear down its freeform window.
+            if (candidateTask.getDisplayContent() != null
+                    && candidateTask.getDisplayContent().isFreeformDisplay
+                    && !reparentToTda) {
+                return candidateTask.getRootTask();
+            }
             if (launchParentTask != null) {
                 if (candidateTask.getParent() == null) {
                     launchParentTask.addChild(candidateTask, position);

@@ -118,6 +118,7 @@ import android.compat.annotation.Overridable;
 import android.content.Context;
 import android.content.IIntentSender;
 import android.content.Intent;
+import android.view.Display;
 import android.content.IntentSender;
 import android.content.pm.ActivityInfo;
 import android.content.pm.ApplicationInfo;
@@ -3233,6 +3234,16 @@ class ActivityStarter {
             } else {
                 mTargetRootTask = getOrCreateRootTask(mStartActivity, mLaunchFlags, intentTask,
                         mOptions);
+            }
+            // Keep tasks that live on a freeform display in place: launch into their own root
+            // task so the task is brought to front on the freeform display instead of being
+            // reparented to the launching display (which restarts the app and drops the
+            // freeform window).
+            if (mTargetRootTask != origRootTask
+                    && intentTask.getDisplayId() != Display.DEFAULT_DISPLAY
+                    && intentTask.getDisplayContent() != null
+                    && intentTask.getDisplayContent().isFreeformDisplay) {
+                mTargetRootTask = origRootTask;
             }
         }
 
