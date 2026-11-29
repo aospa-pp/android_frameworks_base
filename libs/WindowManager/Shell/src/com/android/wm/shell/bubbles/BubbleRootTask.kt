@@ -81,7 +81,10 @@ constructor(
             TaskPropertiesRequest()
                 .setIgnoreInsets(true)
                 .setDisableAppCompatRoundedCorners(true)
-                .setReparentLeafTaskIfRelaunchFromHome(true)
+                // Keep the leaf task in the bubble root task when the app is relaunched from
+                // home (e.g. the user tapped the app icon): pulling it out to fullscreen
+                // dismisses the bubble and restarts the app.
+                .setReparentLeafTaskIfRelaunchFromHome(false)
                 .setDisallowOverrideWindowingModeForChildren(true)
                 // Preserve bubble leaf tasks if relaunched from different windowing mode.
                 .setPreserveLeafTaskIfRelaunch(true)
